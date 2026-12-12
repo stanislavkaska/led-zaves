@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LED závěs — ovladač Action 3217804 (Hello Fairy) s AMOLED displejem</title>
+  <meta name="description" content="Bezdrátový Bluetooth LE ovladač a informační displej pro chytrý LED závěs z Action (3217804, 20×20 RGB LED, Hello Fairy) postavený na Waveshare ESP32-S3-Touch-AMOLED-2.16. Hodiny, letadla adsb.fi, počasí Open-Meteo, radar ČHMÚ, 15 vánočních motivů a kreslení prstem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23168744'/><circle cx='18' cy='18' r='5.6' fill='%2307381b'/><circle cx='34' cy='18' r='5.6' fill='%2307381b'/><circle cx='50' cy='18' r='5.6' fill='%23ffffff'/><circle cx='66' cy='18' r='5.6' fill='%2307381b'/><circle cx='82' cy='18' r='5.6' fill='%2307381b'/><circle cx='18' cy='34' r='5.6' fill='%2307381b'/><circle cx='34' cy='34' r='5.6' fill='%23ffffff'/><circle cx='50' cy='34' r='5.6' fill='%23ffffff'/><circle cx='66' cy='34' r='5.6' fill='%23ffffff'/><circle cx='82' cy='34' r='5.6' fill='%2307381b'/><circle cx='18' cy='50' r='5.6' fill='%2307381b'/><circle cx='34' cy='50' r='5.6' fill='%23ffffff'/><circle cx='50' cy='50' r='5.6' fill='%23ffffff'/><circle cx='66' cy='50' r='5.6' fill='%23ffffff'/><circle cx='82' cy='50' r='5.6' fill='%2307381b'/><circle cx='18' cy='66' r='5.6' fill='%23ffffff'/><circle cx='34' cy='66' r='5.6' fill='%23ffffff'/><circle cx='50' cy='66' r='5.6' fill='%23ffffff'/><circle cx='66' cy='66' r='5.6' fill='%23ffffff'/><circle cx='82' cy='66' r='5.6' fill='%23ffffff'/><circle cx='18' cy='82' r='5.6' fill='%2307381b'/><circle cx='34' cy='82' r='5.6' fill='%2307381b'/><circle cx='50' cy='82' r='5.6' fill='%23ffffff'/><circle cx='66' cy='82' r='5.6' fill='%2307381b'/><circle cx='82' cy='82' r='5.6' fill='%2307381b'/></svg>">
+</head>
+<body>
+
+  <div class="bg-glow">
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+            <circle cx="3.6" cy="3.6" r="1.45" fill="#063318"/>
+            <circle cx="7.8" cy="3.6" r="1.45" fill="#063318"/>
+            <circle cx="12.0" cy="3.6" r="1.45" fill="#ffffff"/>
+            <circle cx="16.2" cy="3.6" r="1.45" fill="#063318"/>
+            <circle cx="20.4" cy="3.6" r="1.45" fill="#063318"/>
+            <circle cx="3.6" cy="7.8" r="1.45" fill="#063318"/>
+            <circle cx="7.8" cy="7.8" r="1.45" fill="#ffffff"/>
+            <circle cx="12.0" cy="7.8" r="1.45" fill="#ffffff"/>
+            <circle cx="16.2" cy="7.8" r="1.45" fill="#ffffff"/>
+            <circle cx="20.4" cy="7.8" r="1.45" fill="#063318"/>
+            <circle cx="3.6" cy="12.0" r="1.45" fill="#063318"/>
+            <circle cx="7.8" cy="12.0" r="1.45" fill="#ffffff"/>
+            <circle cx="12.0" cy="12.0" r="1.45" fill="#ffffff"/>
+            <circle cx="16.2" cy="12.0" r="1.45" fill="#ffffff"/>
+            <circle cx="20.4" cy="12.0" r="1.45" fill="#063318"/>
+            <circle cx="3.6" cy="16.2" r="1.45" fill="#ffffff"/>
+            <circle cx="7.8" cy="16.2" r="1.45" fill="#ffffff"/>
+            <circle cx="12.0" cy="16.2" r="1.45" fill="#ffffff"/>
+            <circle cx="16.2" cy="16.2" r="1.45" fill="#ffffff"/>
+            <circle cx="20.4" cy="16.2" r="1.45" fill="#ffffff"/>
+            <circle cx="3.6" cy="20.4" r="1.45" fill="#063318"/>
+            <circle cx="7.8" cy="20.4" r="1.45" fill="#063318"/>
+            <circle cx="12.0" cy="20.4" r="1.45" fill="#ffffff"/>
+            <circle cx="16.2" cy="20.4" r="1.45" fill="#063318"/>
+            <circle cx="20.4" cy="20.4" r="1.45" fill="#063318"/>
+          </svg>
+        </span>
+        <span>LED závěs</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
+        <a href="#simulator">Simulátor</a>
+        <a href="#jak-funguje">Jak funguje</a>
+        <a href="#funkce">Co umí</a>
+        <a href="#motivy">Motivy</a>
+        <a href="#web-admin">Web</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#navod">Jak začít</a>
+        <a href="#ovladani">Ovládání</a>
+        <a href="#potize">Potíže</a>
+      </nav>
+      <a class="gh-link" href="https://github.com/stanislavkaska/led-zaves" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="gh-text">GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eb-text"><span class="eb-part">Waveshare ESP32-S3</span><span class="eb-sep"> · </span><span class="eb-part">AMOLED 2,16" · Hello Fairy 20×20</span></span></div>
+        <h1>Chytrý <em>LED závěs z Action</em> na dotykovém displeji bez jediného pájení.</h1>
+        <p class="lead">
+          Krabička Waveshare s 2,16" AMOLED displejem se bezdrátově přes Bluetooth LE připojí k vánočnímu
+          LED závěsu Action 3217804 (2×2 m, 400 RGB LED, aplikace Hello Fairy) a promění ho v informační
+          obrazovku s hodinami, letadly nad hlavou, počasím, radarem ČHMÚ, 15 vánočními motivy i vlastními kresbami.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#simulator">Vyzkoušet v prohlížeči</a>
+          <a class="btn" href="https://rpishop.cz/684624/waveshare-vyvojova-deska-esp32-s3-kapacitnim-amoled-2-16-displejem" target="_blank" rel="noopener">Koupit krabičku</a>
+          <a class="btn" href="#navod">Jak začít</a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><strong>400 LED</strong><span>matice 20 × 20 přes BLE (bez pájení)</span></div>
+          <div class="fact"><strong>15 + 16</strong><span>vánočních a vlastních motivů</span></div>
+          <div class="fact"><strong>AMOLED + Web</strong><span>dotyk, kreslení i české web rozhraní</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-curtain-wrap">
+          <div class="curtain-rail"></div>
+          <canvas id="hero-curtain" width="420" height="420" aria-label="Živá ukázka LED závěsu 20x20"></canvas>
+          <div class="hero-curtain-bar">
+            <span class="hero-curtain-pill"><i></i><span id="hero-curtain-label">STROMEČEK</span></span>
+            <span>Klepnutím přepneš ukázku</span>
+          </div>
+        </div>
+        <p class="device-caption">Skutečná 20×20 pixelová grafika z firmwaru: motivy, hodiny, letadla, počasí i radar ČHMÚ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Simulátor ────────────────────────────────────────────────────── -->
+  <section class="simulator-section alt" id="simulator">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Simulátor</div>
+        <h2>Vyzkoušejte si krabičku i LED závěs v prohlížeči</h2>
+        <p>Plátno kreslí displej 480 × 480 pixel po pixelu se stejnými vyhlazenými písmy (<code>smooth_font</code>), rozvržením i barvami jako skutečný firmware — včetně živého 20×20 závěsu vedle, kreslení prstem/myší a fyzických tlačítek.</p>
+      </div>
+      <div class="sim-grid">
+        <div>
+          <div class="device">
+            <div class="device-buttons"><span></span><span></span><span></span></div>
+            <canvas id="sim-canvas" width="480" height="480" aria-label="Simulátor AMOLED displeje krabičky"></canvas>
+          </div>
+          <p class="device-caption">Klepni na tlačítka, táhni lištu jasu, přejeď prstem doleva/doprava přes náhled, nebo zkus INFO → KRESLIT</p>
+        </div>
+        <div class="sim-panel">
+          <div class="sim-curtain-card">
+            <canvas id="sim-curtain" width="220" height="220" aria-label="Virtuální LED závěs 20x20"></canvas>
+            <div class="sim-curtain-meta">
+              <h3>LED závěs 20 × 20 (Hello Fairy)</h3>
+              <p id="sim-curtain-desc">400 RGB LED · jas 60 % · režim AUTOMAT</p>
+              <span class="ble-badge" id="sim-ble-badge">BLE: READY · MTU až 517</span>
+            </div>
+          </div>
+
+          <div class="sim-buttons">
+            <button class="hw-btn" id="btn-key" type="button">KEY<small>přepnout režim / zpět</small></button>
+            <button class="hw-btn" id="btn-boot" type="button">BOOT<small>BLE zap / vyp (mobil)</small></button>
+            <button class="hw-btn" id="btn-pwr" type="button">PWR<small>zhasnout / rozsvítit</small></button>
+            <button class="hw-btn" id="btn-palm" type="button">DLAŇ<small>zakrytí displeje</small></button>
+          </div>
+
+          <div class="sim-options">
+            <label><input type="checkbox" id="opt-plane"> Simulovat letadlo v okruhu (OKDUD52 · 4 km)</label>
+            <label><input type="checkbox" id="opt-rain"> Simulovat srážky na radaru ČHMÚ (24 dBZ)</label>
+            <label><input type="checkbox" id="opt-night"> Noční režim (snížený jas 15 %, jen hodiny)</label>
+          </div>
+
+          <pre class="sim-log" id="sim-log" aria-live="polite"></pre>
+
+          <ul class="sim-tips">
+            <li><b>Přepínání režimů:</b> klepni na <code>REŽIM</code>, přejeď přes náhled doleva/doprava nebo stiskni <code>KEY</code>.</li>
+            <li><b>Jas závěsu:</b> klepni na <code>−</code> / <code>+</code> nebo plynule táhni po liště <code>JAS XX %</code>.</li>
+            <li><b>Kreslení 20×20:</b> otevři <code>INFO</code> → <code>KRESLIT</code>, nakresli obrázek a klepni na <code>POSLAT</code> nebo <code>ULOŽIT</code> (přidá se mezi vlastní motivy).</li>
+            <li><b>Uvolnění pro mobil:</b> tlačítko <code>ZÁVĚS</code> nebo <code>BOOT</code> odpojí BLE spojení, aby se dal závěs dočasně ovládat z aplikace <i>Hello Fairy</i>.</li>
+            <li><b>Zhasnutí AMOLED:</b> tlačítko <code>PWR</code>, zakrytí dlaní nebo časovač zhasne jen displej krabičky — závěs dál běží.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Jak funguje ──────────────────────────────────────────────────── -->
+  <section id="jak-funguje">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Jak to funguje</div>
+        <h2>Bez rozebírání závěsu, trvale na USB-C</h2>
+        <p>Krabička stojí na stole nebo u okna na USB-C napájení a mluví s původním řídicím modulem LED závěsu přes Bluetooth Low Energy, přesně stejně jako mobilní aplikace Hello Fairy.</p>
+      </div>
+      <div class="timeline">
+        <div class="step"><h3>USB-C start</h3><p>Zapojíš krabičku do nabíječky. Hodiny z HW obvodu PCF85063 naskočí okamžitě ještě před připojením Wi-Fi.</p></div>
+        <div class="step"><h3>Domácí Wi-Fi</h3><p>Při prvním startu vytvoří síť <code>ESP32-Fairy-Curtain-XXXX</code>, případně Wi-Fi zadáš rovnou z PC přes USB.</p></div>
+        <div class="step"><h3>BLE závěs</h3><p>Na jádru 0 vyhledá <code>Hello Fairy-…</code>, vyjedná MTU až 517 (min. 245), zapamatuje si MAC adresu a hlídá spojení pingem.</p></div>
+        <div class="step"><h3>Živá data</h3><p>Na pozadí stahuje letadla (<code>adsb.fi</code>), počasí (<code>Open-Meteo</code>) a radar (<code>ČHMÚ</code> / <code>RainViewer</code>).</p></div>
+        <div class="step"><h3>AMOLED a web</h3><p>Na 2,16" displeji vidíš živý náhled a ovládáš jas, režimy i kreslení. Detailní nastavení máš v prohlížeči.</p></div>
+        <div class="step"><h3>Klid v noci</h3><p>AMOLED se po nečinnosti zhasne, aby neoslňoval. Závěs sám ztlumí nebo vypne podle času či západu slunce.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Co umí ───────────────────────────────────────────────────────── -->
+  <section class="alt" id="funkce">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Co umí</div>
+        <h2>Informační panel i vánoční dekorace v jednom</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card card-ico">
+          <div class="icon">🕒</div>
+          <h3>Hodiny a datum s HW RTC</h3>
+          <p>Čas se synchronizuje přes SNTP i hlavičky HTTP a průběžně ukládá do hardwarových hodin <code>PCF85063</code>, takže správný čas běží hned po zapnutí i bez internetu.</p>
+        </div>
+        <div class="card card-ico">
+          <div class="icon">✈</div>
+          <h3>Letadla nad hlavou (adsb.fi)</h3>
+          <p>Sleduje letadla v nastaveném poloměru (1–100 km) nebo jen ve výhledovém sektoru z okna. Na závěsu ukáže natočenou siluetu v barvě podle výšky letu.</p>
+        </div>
+        <div class="card card-ico">
+          <div class="icon">🌧</div>
+          <h3>Srážkový radar ČHMÚ</h3>
+          <p>Pro ČR stahuje přímo radarové snímky ČHMÚ (PNG dekódované v PSRAM) i globální RainViewer. Zobrazuje 20×20 výřez kolem vaší polohy včetně hranic republiky.</p>
+        </div>
+        <div class="card card-ico">
+          <div class="icon">☀</div>
+          <h3>Počasí (Open-Meteo)</h3>
+          <p>Aktuální ikona počasí (slunce, měsíc, mraky, déšť, sníh, bouřka) a barevně odlišená teplota. V automatickém režimu se plynule střídá s hodinami.</p>
+        </div>
+        <div class="card card-ico">
+          <div class="icon">🎨</div>
+          <h3>Kreslení prstem a 16 motivů</h3>
+          <p>Obrázek 20 × 20 nakreslíte prstem přímo na AMOLED displeji nebo ve webovém editoru, okamžitě pošlete na závěs (náhled 60 s) nebo uložíte do Flash paměti.</p>
+        </div>
+        <div class="card card-ico">
+          <div class="icon">🌐</div>
+          <h3>Český web, plán svícení a OTA</h3>
+          <p>Na <code class="nowrap">http://esp32-fairy-curtain.local/</code> nastavíte automatické svícení <b>od západu slunce do zvolené hodiny</b> (jinak zhasnuto i přes den), GPS polohu, barvy, rotaci závěsu, zálohu i bezdrátový OTA update.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Motivy ───────────────────────────────────────────────────────── -->
+  <section id="motivy">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Knihovna motivů</div>
+        <h2>15 vánočních motivů 20 × 20</h2>
+        <p>Kromě až 16 vlastních kreseb ve Flash má firmware připravenou kompletní sadu vánočních a novoročních motivů (včetně automatického <code>PF</code> s nadcházejícím rokem). Klepnutím na kterýkoli motiv jej hned zobrazíš v simulátoru výše.</p>
+      </div>
+      <div class="motif-grid" id="motif-gallery"></div>
+    </div>
+  </section>
+
+  <!-- ─── Webová administrace v krabičce ───────────────────────────────── -->
+  <section class="alt" id="web-admin">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Webová administrace v krabičce</div>
+        <h2>Pohodlné nastavení z mobilu i PC</h2>
+        <p>Kromě dotykového AMOLED displeje běží přímo v krabičce na adrese <code class="nowrap">http://esp32-fairy-curtain.local/</code> (nebo na lokální IP krabičky) vestavěné české webové rozhraní v jednotném tmavě zeleném stylu. Funguje 100 % lokálně bez cloudu a bez internetu — stačí být na stejné domácí Wi-Fi. Naklikejte si níže ukázku všech 5 záložek.</p>
+      </div>
+
+      <div class="wa-browser">
+        <div class="wa-chrome">
+          <div class="wa-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="wa-url">http://192.168.1.90/ <span>· esp32-fairy-curtain.local</span></div>
+          <div class="wa-badge">Ukázka rozhraní</div>
+        </div>
+
+        <div class="wa-app">
+          <div class="wa-head">
+            <div class="wa-brand">
+              <div class="wa-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <circle cx="3.6" cy="3.6" r="1.45" fill="#063318"/><circle cx="7.8" cy="3.6" r="1.45" fill="#063318"/><circle cx="12" cy="3.6" r="1.45" fill="#fff"/><circle cx="16.2" cy="3.6" r="1.45" fill="#063318"/><circle cx="20.4" cy="3.6" r="1.45" fill="#063318"/>
+                  <circle cx="3.6" cy="7.8" r="1.45" fill="#063318"/><circle cx="7.8" cy="7.8" r="1.45" fill="#fff"/><circle cx="12" cy="7.8" r="1.45" fill="#fff"/><circle cx="16.2" cy="7.8" r="1.45" fill="#fff"/><circle cx="20.4" cy="7.8" r="1.45" fill="#063318"/>
+                  <circle cx="3.6" cy="12" r="1.45" fill="#063318"/><circle cx="7.8" cy="12" r="1.45" fill="#fff"/><circle cx="12" cy="12" r="1.45" fill="#fff"/><circle cx="16.2" cy="12" r="1.45" fill="#fff"/><circle cx="20.4" cy="12" r="1.45" fill="#063318"/>
+                  <circle cx="3.6" cy="16.2" r="1.45" fill="#fff"/><circle cx="7.8" cy="16.2" r="1.45" fill="#fff"/><circle cx="12" cy="16.2" r="1.45" fill="#fff"/><circle cx="16.2" cy="16.2" r="1.45" fill="#fff"/><circle cx="20.4" cy="16.2" r="1.45" fill="#fff"/>
+                  <circle cx="3.6" cy="20.4" r="1.45" fill="#063318"/><circle cx="7.8" cy="20.4" r="1.45" fill="#063318"/><circle cx="12" cy="20.4" r="1.45" fill="#fff"/><circle cx="16.2" cy="20.4" r="1.45" fill="#063318"/><circle cx="20.4" cy="20.4" r="1.45" fill="#063318"/>
+                </svg>
+              </div>
+              <div>
+                <strong>LED závěs</strong>
+                <small>18:24 · 192.168.1.90 · v0.1.3</small>
+              </div>
+            </div>
+            <div class="wa-pills">
+              <span class="wa-pill ok"><i></i>BLE: připojeno</span>
+              <span class="wa-pill ok" id="wa-pwr-pill"><i></i>Svítí · 60 %</span>
+              <span class="wa-pill ok"><i></i>Baterie 86 %</span>
+              <div class="wa-tctls">
+                <button type="button" id="wa-fdec" title="Zmenšit písmo">A−</button>
+                <button type="button" id="wa-finc" title="Zvětšit písmo">A+</button>
+                <button type="button" id="wa-thm" title="Přepnout světlý / tmavý režim">☀</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-tabs" role="tablist">
+            <button type="button" class="on" role="tab" aria-selected="true" data-wa="prehled">Přehled</button>
+            <button type="button" role="tab" aria-selected="false" data-wa="motivy">Motivy</button>
+            <button type="button" role="tab" aria-selected="false" data-wa="plan">Plán a jas</button>
+            <button type="button" role="tab" aria-selected="false" data-wa="data">Data a poloha</button>
+            <button type="button" role="tab" aria-selected="false" data-wa="nastaveni">Nastavení</button>
+          </div>
+
+          <!-- Panel: Přehled -->
+          <div class="wa-pane on" id="wa-prehled">
+            <div class="wa-hero">
+              <div class="wa-pv-box">
+                <canvas id="wa-preview" width="200" height="200"></canvas>
+                <div class="wa-pv-cap" id="wa-pv-cap">motiv Stromeček · připojeno</div>
+              </div>
+              <div class="wa-ctl">
+                <div class="wa-lbl">Režim zobrazení</div>
+                <div class="wa-seg" id="wa-modes">
+                  <button type="button" data-wm="0">Automat</button>
+                  <button type="button" data-wm="6" class="on">Motivy</button>
+                  <button type="button" data-wm="1">Hodiny</button>
+                  <button type="button" data-wm="4">Počasí</button>
+                  <button type="button" data-wm="2">Letadla</button>
+                  <button type="button" data-wm="3">Radar</button>
+                  <button type="button" data-wm="5">Střídání</button>
+                </div>
+                <div class="wa-lbl">Jas LED závěsu (okamžitá změna)</div>
+                <div class="wa-bri">
+                  <input type="range" id="wa-bri" min="1" max="100" value="60">
+                  <strong id="wa-bri-val">60 %</strong>
+                </div>
+                <div class="wa-actions">
+                  <span class="wa-btn-pri">Závěs: ZAPNUTO (BLE)</span>
+                  <span class="wa-btn-sec">Test barev</span>
+                </div>
+              </div>
+            </div>
+            <div class="wa-tiles">
+              <div class="wa-tile"><b>Plán svícení</b><strong id="wa-tile-plan">16:01 – 20:00</strong><span>teď svítí · vypne ve 20:00</span></div>
+              <div class="wa-tile"><b>Počasí</b><strong>4 °C</strong><span>dnes 1 / 6 °C · zítra 0 / 5 °C</span></div>
+              <div class="wa-tile"><b>Letadla a radar</b><strong>žádné v okruhu</strong><span>radar ČHMÚ · sucho</span></div>
+            </div>
+          </div>
+
+          <!-- Panel: Motivy -->
+          <div class="wa-pane" id="wa-motivy">
+            <div class="wa-subhead"><strong>15 vánočních motivů + až 16 vlastních</strong><span>klepnutím pošlete přímo na závěs</span></div>
+            <div class="wa-mgrid" id="wa-mgrid"></div>
+            <div class="wa-note-box">Pod galerií je interaktivní <b>webový editor 20 × 20</b> s kreslením, výplní plochy, kapátkem, vlastním odstínem i přepínačem <b>Živě na závěsu</b>.</div>
+          </div>
+
+          <!-- Panel: Plán a jas -->
+          <div class="wa-pane" id="wa-plan">
+            <div class="wa-banner" id="wa-plan-banner">Dnes západ slunce v <b>16:01</b> (východ 07:45). Závěs se sám zapne v <b>16:01</b> a vypne ve <b>20:00</b> — přes den ani po 20:00 nesvítí.</div>
+            <div class="wa-row">
+              <div><strong>Režim plánování</strong><small>určuje, kdy závěs svítí a kdy se automaticky vypne</small></div>
+              <span class="wa-fake-input">Západ slunce → nastavená hodina</span>
+            </div>
+            <div class="wa-row">
+              <div><strong>Vypnout závěs v</strong><small>zapne se sám při západu slunce podle vaší polohy</small></div>
+              <div class="wa-off-btns" id="wa-off-btns">
+                <button type="button" class="on" data-off="20:00">20:00</button>
+                <button type="button" data-off="21:00">21:00</button>
+                <button type="button" data-off="22:00">22:00</button>
+                <button type="button" data-off="23:00">23:00</button>
+              </div>
+            </div>
+            <div class="wa-row">
+              <div><strong>Automat a střídání</strong><small>výběr obrazovek (Hodiny, Počasí, Radar, Letadla, Motivy) a interval</small></div>
+              <span class="wa-fake-input">Interval 30 s</span>
+            </div>
+          </div>
+
+          <!-- Panel: Data a poloha -->
+          <div class="wa-pane" id="wa-data">
+            <div class="wa-grid2">
+              <div class="wa-mini-card">
+                <strong>Poloha (GPS)</strong>
+                <p>Vyhledání obce podle názvu (Open-Meteo Geocoding) nebo ruční souřadnice. Určuje přesný čas západu slunce, střed radaru i okruh letadel.</p>
+              </div>
+              <div class="wa-mini-card">
+                <strong>Hodiny a počasí</strong>
+                <p>Volba barvy času a data (9 barev), zapnutí předpovědi Open-Meteo a interval střídání hodin s teplotou.</p>
+              </div>
+              <div class="wa-mini-card">
+                <strong>Letadla a směr výhledu</strong>
+                <p>Poloměr 1–100 km, min. výška, barva podle výšky i grafický výseč směru, kam se díváte z okna.</p>
+              </div>
+              <div class="wa-mini-card">
+                <strong>Srážkový radar</strong>
+                <p>Přepínání zdroje ČHMÚ / RainViewer, okruh detekce deště, práh intenzity v dBZ a zobrazení hranic ČR.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Nastavení -->
+          <div class="wa-pane" id="wa-nastaveni">
+            <div class="wa-grid2">
+              <div class="wa-mini-card">
+                <strong>Bluetooth závěs (Hello Fairy)</strong>
+                <p>Diagnostika BLE (MAC, RSSI, MTU ≥ 245, firmware), testovací obrazec, otočení <code>0°/90°/180°/270°</code>, zrcadlení i periodické obnovení po IR ovladači.</p>
+              </div>
+              <div class="wa-mini-card">
+                <strong>Wi-Fi, záloha a OTA update</strong>
+                <p>Přepnutí Wi-Fi sítě, nastavení jména <code>.local</code>, export/import zálohy nastavení do <code>.json</code> a bezdrátová <b>OTA aktualizace firmwaru (<code>.bin</code>)</b> bez USB kabelu.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 wa-highlights">
+        <div class="card">
+          <h3>Tmavý / světlý režim a A+</h3>
+          <p>Jedním klepnutím v hlavičce přepnete mezi tmavým a světlým zeleným režimem a zvětšíte písmo (<code>100–130 %</code>). Vše je optimalizované pro ovládání z mobilu.</p>
+        </div>
+        <div class="card">
+          <h3>Plán od západu slunce</h3>
+          <p>Závěs se každý den rozsvítí přesně při západu slunce a v nastavenou hodinu (např. <code>20:00</code> nebo <code>22:00</code>) se sám vypne — přes den nesvítí.</p>
+        </div>
+        <div class="card">
+          <h3>100 % lokálně bez cloudu</h3>
+          <p>Celá administrace běží přímo z Flash paměti ESP32-S3 bez internetu i cizího serveru. Neuložené změny hlídá přilepená spodní lišta <b>Uložit změny</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Hardware ─────────────────────────────────────────────────────── -->
+  <section id="hardware">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Hardware a architektura</div>
+        <h2>Waveshare <span class="nowrap">ESP32-S3-Touch-AMOLED-2.16</span> + Action 3217804</h2>
+        <p>Stejná krabička jako v projektech Panel světel a Rozhodovač. Dvoujádrové rozdělení: Core 0 obstarává Bluetooth LE, Wi-Fi a HTTPS stahování, Core 1 má čistě na starosti plynulý AMOLED displej, dotyk a webový server.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td>Krabička</td><td>Waveshare <span class="nowrap">ESP32-S3-Touch-AMOLED-2.16</span> — 240 MHz, 16 MB Flash, 8 MB OPI PSRAM</td></tr>
+          <tr><td>Displej a dotyk</td><td>2,16" AMOLED 480 × 480 (CO5300 přes QSPI), kapacitní dotyk CST9220 (IRQ + 25 ms), zakrytí dlaní</td></tr>
+          <tr><td>LED závěs</td><td><a href="https://www.action.com/cs-cz/p/3217804/svetelny-led-zaves/" target="_blank" rel="noopener">Světelný LED závěs Action</a> (<code>3217804</code>) — 2 × 2 m, 400 adresovatelných RGB LED v matici 20 × 20 s háčky na zavěšení, Bluetooth ovládání (aplikace <i>Hello Fairy</i>, BLE MTU ≥ 245, požadováno až 517) a IR dálkový ovladač</td></tr>
+          <tr><td>Čas a zvuk</td><td>Hardwarové hodiny <code>PCF85063</code> (drží čas po odpojení), audio kodek <code>ES8311</code> pro jemnou zvukovou odezvu tlačítek</td></tr>
+          <tr><td>Tlačítka</td><td><code>KEY</code> (GPIO 18), <code>BOOT</code> (GPIO 0), <code>PWR</code> (přes PMU <code>AXP2101</code>)</td></tr>
+          <tr><td>Využití paměti</td><td>RAM 23,1 % (75,8 KB z 327 KB, za běhu ~91–98 KB volné), Flash 72,2 % (2,27 MB z 3,15 MB), PSRAM ~7,85 MB volné</td></tr>
+          <tr><td>Napájení a baterie</td><td>USB-C (5 V) nebo vestavěná LiPo baterie — stav nabití (%) a nabíjení z <code>AXP2101</code> se zobrazuje v horní liště AMOLED, v <code>INFO</code> i ve webovém rozhraní, s automatickým bezpečným vypnutím pod 3,35 V</td></tr>
+        </table>
+      </div>
+      <div class="buy">
+        <div>
+          <h3>Kde koupit hardware</h3>
+          <p>Ovládací krabička Waveshare <span class="nowrap">ESP32-S3-Touch-AMOLED-2.16</span> a chytrý <b>světelný LED závěs z Action</b> (<code>3217804</code> — 2 × 2 m, 400 RGB LED 20 × 20 s háčky na zavěšení a Bluetooth aplikací <i>Hello Fairy</i>).</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://rpishop.cz/684624/waveshare-vyvojova-deska-esp32-s3-kapacitnim-amoled-2-16-displejem" target="_blank" rel="noopener">Krabička v RPishop</a>
+          <a class="btn" href="https://www.action.com/cs-cz/p/3217804/svetelny-led-zaves/" target="_blank" rel="noopener">LED závěs v Action</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Návod ────────────────────────────────────────────────────────── -->
+  <section class="alt" id="navod">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Jak začít</div>
+        <h2>Tři kroky k funkčnímu závěsu</h2>
+        <p>Stačí krabička Waveshare, LED závěs z Action a počítač s Windows, PowerShellem a PlatformIO (<code>python -m pip install platformio</code>). Připojení k závěsu je čistě bezdrátové přes Bluetooth LE.</p>
+      </div>
+      <div class="steps">
+        <article class="card step-row">
+          <div class="step-text">
+            <h3><span class="num">1</span> Nahrání firmwaru přes USB-C</h3>
+            <p>Naklonujte repozitář, připojte krabičku datovým USB-C kabelem a spusťte skript <code>flash.ps1</code>. První překlad automaticky stáhne ESP32 toolchain a knihovny.</p>
+            <p>Skript před nahráváním sám ohlídá případně běžící démon Rozhodovače, aby neblokoval sériový port.</p>
+          </div>
+          <div class="step-aside">
+<pre><code data-lang="ps">git clone https://github.com/stanislavkaska/led-zaves.git
+cd led-zaves
+
+# kompilace a nahrání firmwaru
+.\flash.ps1
+
+# navíc sériový monitor (115200 Bd)
+.\flash.ps1 -Monitor</code></pre>
+          </div>
+        </article>
+
+        <article class="card step-row">
+          <div class="step-text">
+            <h3><span class="num">2</span> Připojení k domácí Wi-Fi (2,4 GHz)</h3>
+            <p>Při prvním startu otevře krabička vlastní síť <code>ESP32-Fairy-Curtain-XXXX</code>. Připojte se mobilem, otevře se captive portal (<code>http://192.168.4.1/</code>), kde vyberete svou 2,4 GHz Wi-Fi.</p>
+            <p><b>Rychlá zkratka z PC:</b> Pokud máte krabičku pořád připojenou přes USB, stačí v sériovém monitoru napsat příkaz <code>w</code> s názvem sítě a heslem.</p>
+          </div>
+          <div class="step-aside">
+<pre><code data-lang="ps"># v sériovém monitoru (115200 Bd):
+w moje_wifi moje_heslo
+
+# stav systému, IP, BLE závěsu i dotyku:
+i</code></pre>
+          </div>
+        </article>
+
+        <article class="card step-row">
+          <div class="step-text">
+            <h3><span class="num">3</span> Připojení LED závěsu a nastavení polohy</h3>
+            <p>Zapojte LED závěs do zásuvky a zavřete v mobilu aplikaci <i>Hello Fairy</i> (závěs přijme jen jedno BLE spojení). Krabička první nalezený závěs automaticky spáruje a zapamatuje si jeho MAC adresu.</p>
+            <p>V prohlížeči otevřete <code class="nowrap">http://esp32-fairy-curtain.local/</code> (nebo IP zobrazenou pod tlačítkem <code>INFO</code>), nastavte svou GPS polohu a případně otočení či zrcadlení závěsu.</p>
+          </div>
+          <div class="step-aside">
+<pre><code data-lang="ps"># webové rozhraní v místní síti:
+http://esp32-fairy-curtain.local/
+
+# testovací obrázek pro ověření orientace:
+# na displeji: INFO → TEST BAREV
+# nebo v konzoli klávesou: t</code></pre>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Ovládání ─────────────────────────────────────────────────────── -->
+  <section id="ovladani">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Ovládání</div>
+        <h2>Dotykový AMOLED, fyzická tlačítka i USB konzole</h2>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Displej a fyzická tlačítka</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Ovladač</th><th>Akce</th></tr>
+              <tr><td data-label="Ovladač">klepnutí na náhled</td><td data-label="Akce">otevře výběr režimu; v režimu <code>MOTIVY</code> přepne na další motiv</td></tr>
+              <tr><td data-label="Ovladač">tažení přes náhled</td><td data-label="Akce">gesto doleva / doprava přepne režim zobrazení</td></tr>
+              <tr><td data-label="Ovladač"><code>−</code> / lišta / <code>+</code></td><td data-label="Akce">okamžitá změna jasu závěsu po 10 % nebo plynulým tažením prstu (5–100 %)</td></tr>
+              <tr><td data-label="Ovladač"><code>REŽIM</code> / <code>MOTIVY</code></td><td data-label="Akce">výběr režimu (7 režimů) nebo galerie vestavěných a vlastních motivů + střídání</td></tr>
+              <tr><td data-label="Ovladač"><code>ZÁVĚS</code> / <code>VYPNUTO</code></td><td data-label="Akce">zapne / uvolní BLE spojení se závěsem (uvolnění pro mobilní aplikaci)</td></tr>
+              <tr><td data-label="Ovladač"><code>INFO</code></td><td data-label="Akce">IP a mDNS adresa, <code>KRESLIT</code> 20×20, <code>TEST BAREV</code>, <code>ZNOVU BLE</code>, jas a zhasnutí AMOLED, zvuk</td></tr>
+              <tr><td data-label="Ovladač"><kbd>KEY</kbd> (GPIO 18)</td><td data-label="Akce">přepne režim (v podmenu vrátí na hlavní obrazovku); zhasnutý displej probudí</td></tr>
+              <tr><td data-label="Ovladač"><kbd>BOOT</kbd> (GPIO 0)</td><td data-label="Akce">zapne / vypne BLE spojení se závěsem; zhasnutý displej probudí</td></tr>
+              <tr><td data-label="Ovladač"><kbd>PWR</kbd> / dlaň</td><td data-label="Akce">okamžitě zhasne nebo rozsvítí AMOLED (závěs běží dál bez přerušení)</td></tr>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Sériová konzole přes USB (115200 Bd)</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Příkaz</th><th>Význam</th></tr>
+              <tr><td data-label="Příkaz"><code>i</code></td><td data-label="Význam">kompletní stav: paměť, BLE (MAC, RSSI, MTU, fw, počty obrázků), čas, Wi-Fi, radar, letadla i diagnostika dotyku</td></tr>
+              <tr><td data-label="Příkaz"><code>w SSID HESLO</code></td><td data-label="Význam">uloží domácí Wi-Fi do NVS a hned se připojí (pro SSID s mezerou použijte jako oddělovač TAB)</td></tr>
+              <tr><td data-label="Příkaz"><code>m</code></td><td data-label="Význam">přepne na další režim zobrazení</td></tr>
+              <tr><td data-label="Příkaz"><code>r</code></td><td data-label="Význam">okamžitě stáhne čerstvý snímek radaru</td></tr>
+              <tr><td data-label="Příkaz"><code>t</code></td><td data-label="Význam">pošle na závěs na 15 s barevný test orientace</td></tr>
+              <tr><td data-label="Příkaz"><code>c</code></td><td data-label="Význam">znovu vyhledá a připojí BLE závěs</td></tr>
+              <tr><td data-label="Příkaz"><code>h</code></td><td data-label="Význam">vypíše nápovědu příkazů</td></tr>
+            </table>
+          </div>
+          <p class="table-note">Všechny změny jasu, režimu či nastavení AMOLED na displeji se ukládají do NVS s 1,5s zpožděním, takže rozhraní při rychlém klepání nikdy nezamrzá.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Potíže ───────────────────────────────────────────────────────── -->
+  <section class="alt" id="potize">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Řešení potíží</div>
+        <h2>Nejčastější situace</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Situace</th><th>Příčina</th><th>Řešení</th></tr>
+          <tr><td data-label="Situace">BLE hlásí „ODPOJ.“ / závěs nenalezen</td><td data-label="Příčina">závěs je obsazený mobilem s aplikací Hello Fairy, je odpojený ze zásuvky, nebo daleko</td><td data-label="Řešení">úplně zavřete aplikaci <i>Hello Fairy</i> v mobilu, v krabičce klepněte na <code>INFO</code> → <code>ZNOVU BLE</code></td></tr>
+          <tr><td data-label="Situace">Na displeji svítí „BLE VYP“ / „VYPNUTO“</td><td data-label="Příčina">ovládání závěsu je záměrně uvolněné pro telefon</td><td data-label="Řešení">klepněte na třetí spodní tlačítko (změní se na zelené <code>ZÁVĚS</code>) nebo stiskněte <kbd>BOOT</kbd></td></tr>
+          <tr><td data-label="Situace">Obraz na závěsu je otočený nebo zrcadlený</td><td data-label="Příčina">závěs visí z jiné strany než výchozí 0°</td><td data-label="Řešení">pusťte <code>INFO</code> → <code>TEST BAREV</code> a na webu v <i>Nastavení → Bluetooth závěs</i> nastavte otočení (0/90/180/270°) a zrcadlení</td></tr>
+          <tr><td data-label="Situace">Závěs přes den nesvítí nebo večer zhasl</td><td data-label="Příčina">aktivní plán svícení (např. od západu slunce do 20:00)</td><td data-label="Řešení">zkontrolujte vaši polohu v <i>Data a poloha</i> a zvolený čas vypnutí v záložce <i>Plán a jas</i></td></tr>
+          <tr><td data-label="Situace">Krabička zůstala v AP režimu</td><td data-label="Příčina">router po výpadku nenaběhl do 20 s nebo je síť 5 GHz</td><td data-label="Řešení">po 5 min bez připojeného telefonu zkusí domácí Wi-Fi znovu sama; podporováno je jen pásmo 2,4 GHz</td></tr>
+          <tr><td data-label="Situace">Závěs přeskočil na vestavěný efekt</td><td data-label="Příčina">někdo použil IR dálkový ovladač od závěsu</td><td data-label="Řešení">v <i>Nastavení → Bluetooth závěs</i> nechte zapnuté periodické obnovení obrazu (výchozí 15 min)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>LED závěs · firmware pro Waveshare <span class="nowrap">ESP32-S3-Touch-AMOLED-2.16</span> (<a href="https://rpishop.cz/684624/waveshare-vyvojova-deska-esp32-s3-kapacitnim-amoled-2-16-displejem" target="_blank" rel="noopener">RPishop</a>) a <a href="https://www.action.com/cs-cz/p/3217804/svetelny-led-zaves/" target="_blank" rel="noopener">LED závěs Action 3217804</a> · <a href="https://github.com/stanislavkaska/led-zaves" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/stanislavkaska/led-zaves/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a></div>
+      <div>Jádro a web podle <a href="https://github.com/petus/ESP32_Fairy_Curtain" target="_blank" rel="noopener">ESP32_Fairy_Curtain</a> (petus / chiptron.cz, MIT) · BLE protokol <a href="https://github.com/nzrutman/hello_fairy_ble" target="_blank" rel="noopener">hello_fairy_ble</a> · HW vrstva z projektu <a href="https://panel.zkusmo.cz/" target="_blank" rel="noopener">Panel světel</a></div>
+    </div>
+  </footer>
+
+  <script src="smooth_font.js"></script>
+  <script src="simulator.js?v=2"></script>
+  <script src="highlight.js"></script>
+  <script src="mobile.js"></script>
+</body>
+</html>
