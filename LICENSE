@@ -1,0 +1,70 @@
+LED závěs
+Copyright (c) 2026 Stanislav Kaska
+
+Vlastní části projektu (dotykové AMOLED rozhraní, hardwarová vrstva pro desku
+Waveshare ESP32-S3-Touch-AMOLED-2.16, přepracovaná webová administrace, prezentační
+web a simulátor v docs/) jsou zveřejněny pod licencí Creative Commons
+Uveďte původ-Neužívejte komerčně-Nezpracovávejte 4.0 Mezinárodní (CC BY-NC-ND 4.0).
+
+Smíte: projekt si stáhnout, používat ho a sdílet jeho nezměněné kopie, pokud uvedete
+autora a odkaz na zdroj.
+Nesmíte: projekt prodávat ani jinak užívat komerčně a nesmíte šířit jeho upravené verze.
+
+Shrnutí:     https://creativecommons.org/licenses/by-nc-nd/4.0/deed.cs
+Plné znění:  https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.cs
+
+Licence CC BY-NC-ND 4.0 se nevztahuje na tyto části třetích stran:
+
+- Jádro firmwaru (BLE ovládání závěsu Hello Fairy, hodiny, počasí, radar, letadla,
+  knihovna motivů, NVS nastavení a JSON API) vychází z open-source projektu
+  ESP32_Fairy_Curtain (https://github.com/petus/ESP32_Fairy_Curtain),
+  Copyright (c) 2026 petus. Tyto převzaté části (zejména src/fairy_ble.*, src/station.*,
+  src/settings.*, src/screens.*, src/motifs.*, src/adsb.*, src/chmu.*, src/rainviewer.*,
+  src/forecast.*, src/radar_*, src/sun.*, src/time_sync.*, src/sky_data.*, src/frame.*,
+  src/fetcher.*, src/health.*, src/net.*, src/wifi_setup.*, src/web.cpp, src/console.*
+  a src/config.h) se řídí licencí MIT, plné znění je v LICENSES/ESP32_Fairy_Curtain_MIT.txt.
+- Ovladač zvukového kodeku src/es8311.* (Copyright 2015-2022 Espressif Systems
+  (Shanghai) CO LTD, upraveno pro sdílenou I2C sběrnici desky Waveshare) se řídí
+  licencí Apache 2.0, plné znění je v LICENSES/Apache-2.0.txt.
+- Písmo Selawik (Copyright 2015 Microsoft Corporation) a z něj vygenerované bitmapy
+  v src/smooth_font.cpp a docs/smooth_font.js se řídí licencí SIL Open Font License 1.1,
+  plné znění je v LICENSES/OFL-1.1-Selawik.txt.
+- Knihovny třetích stran ve složce lib/ se řídí vlastními licencemi, které jsou u nich
+  přiložené (GFX Library for Arduino: BSD, SensorLib a XPowersLib: MIT).
+- Závislosti stahované přes PlatformIO (ArduinoJson: MIT, NimBLE-Arduino a PNGdec:
+  Apache 2.0) se řídí svými vlastními licencemi.
+
+Action, Hello Fairy, Waveshare, ČHMÚ, adsb.fi, Open-Meteo a RainViewer jsou názvy
+a služby příslušných vlastníků. LED závěs je neoficiální projekt a není s těmito
+společnostmi ani službami nijak spojen, není jimi schválen ani podporován.
+
+------------------------------------------------------------------------------
+
+LED závěs
+Copyright (c) 2026 Stanislav Kaska
+
+Original parts of this project (AMOLED touch UI, Waveshare ESP32-S3-Touch-AMOLED-2.16
+hardware layer, redesigned web admin UI, presentation site and simulator in docs/)
+are licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+International (CC BY-NC-ND 4.0): https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+The following third-party parts are NOT covered by CC BY-NC-ND 4.0:
+
+- The firmware core (Hello Fairy BLE control, clock, forecast, radar, aircraft,
+  motifs library, NVS settings and JSON API) is based on ESP32_Fairy_Curtain
+  (https://github.com/petus/ESP32_Fairy_Curtain), Copyright (c) 2026 petus, and is
+  licensed under the MIT License; see LICENSES/ESP32_Fairy_Curtain_MIT.txt.
+- The ES8311 audio codec driver src/es8311.* (Copyright 2015-2022 Espressif Systems
+  (Shanghai) CO LTD, adapted for the shared I2C bus on Waveshare) is licensed under
+  the Apache License 2.0; see LICENSES/Apache-2.0.txt.
+- The Selawik font (Copyright 2015 Microsoft Corporation) and the font bitmaps
+  generated from it in src/smooth_font.cpp and docs/smooth_font.js are licensed
+  under the SIL Open Font License 1.1; see LICENSES/OFL-1.1-Selawik.txt.
+- Third-party libraries bundled in lib/ are covered by their own included licenses
+  (GFX Library for Arduino: BSD; SensorLib and XPowersLib: MIT).
+- Dependencies fetched by PlatformIO (ArduinoJson: MIT; NimBLE-Arduino and PNGdec:
+  Apache 2.0) are covered by their own licenses.
+
+Action, Hello Fairy, Waveshare, ČHMÚ, adsb.fi, Open-Meteo and RainViewer belong to
+their respective owners. LED závěs is an unofficial project and is not affiliated
+with, endorsed or sponsored by any of them.
